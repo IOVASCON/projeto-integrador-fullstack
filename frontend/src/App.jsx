@@ -1,7 +1,8 @@
-﻿import Associacoes from './pages/Associacoes.jsx'
+import Associacoes from './pages/Associacoes.jsx'
 import Fornecedores from './pages/Fornecedores.jsx'
 import { useState } from 'react'
 import Produtos from './pages/Produtos'
+import VCE from './pages/VCE.jsx'
 import './App.css'
 
 const modulos = [
@@ -22,6 +23,12 @@ const modulos = [
     titulo: 'Associações',
     simbolo: '🔗',
     descricao: 'Vínculos entre produtos e fornecedores'
+  },
+  {
+    id: 'vce',
+    titulo: 'VCE - Ferramentas',
+    simbolo: '🛠️',
+    descricao: 'Patrimônio, localização e custódia'
   }
 ]
 
@@ -72,6 +79,8 @@ function App() {
             <Fornecedores />
           ) : pagina === 'associacoes' ? (
             <Associacoes />
+          ) : pagina === 'vce' ? (
+            <VCE />
           ) : (
             <div className="placeholder">
               <span className="simbolo" aria-hidden="true">
@@ -87,7 +96,7 @@ function App() {
       <footer className="rodape">
         React.js | Node.js | SQLite | API REST
         <br />
-        Projeto Integrador - Versao 1.0.0
+        Projeto Integrador - Fase 3 - Versao 1.1.0
       </footer>
     </div>
   )

@@ -1,3 +1,31 @@
+# Frontend — Fase 3 | VCE 1.1.0
+
+O módulo VCE integra o menu original e permite consultas e operações patrimoniais: cadastro de locais, responsáveis e ferramentas, transferência, devolução, pesquisa ampliada e histórico. A seleção é invalidada quando a pesquisa muda, exigindo nova seleção antes de movimentar.
+
+Na raiz do projeto, mantenha o backend da Fase 3 em execução na porta 3002. Em outro terminal:
+
+```powershell
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run dev
+```
+
+Acesse `http://localhost:5174/`. O proxy de desenvolvimento e de preview aponta para a porta 3002. Não confundir com a Fase 2 (5173/3001).
+
+```powershell
+npm.cmd --prefix frontend run build
+npm.cmd --prefix frontend run lint
+```
+
+Para preview da compilação, pare o Vite de desenvolvimento e execute `npm.cmd --prefix frontend run preview`. O backend precisa estar ativo. A publicação da API não implica hospedagem do frontend.
+
+Consulte o README da raiz para o modo demonstrativo, exemplos de chamadas e limitações de segurança.
+
+---
+
+## Documentação histórica do frontend da Fase 2
+
+Os endereços e instruções abaixo pertencem à versão original, preservada na branch main.
+
 # Frontend - Sistema de Controle de Estoque
 
 Projeto Integrador - Full Stack

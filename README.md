@@ -1,3 +1,114 @@
+# Projeto Integrador Full Stack — Fase 3
+
+## VCE — Velos Controle de Estoque | versão 1.1.0
+
+Faculdade GRAN — Bacharelado em Ciência da Computação
+
+Autor: Izairton Oliveira de Vasconcelos
+
+Atividade prática — 14/12/2026. Protótipo acadêmico com dados exclusivamente fictícios.
+
+### Objetivo e arquitetura
+
+Ampliação do sistema original de produtos, fornecedores e associações para o controle individual de ferramentas e equipamentos de um almoxarifado de construção civil. O VCE identifica o patrimônio, registra sua aquisição, localização, responsável pela guarda e histórico de movimentações. A aquisição e a entrada inicial são atômicas; movimentações desatualizadas são rejeitadas; os registros históricos são protegidos contra edição e exclusão pelo mecanismo SQLite. O valor de aquisição é armazenado em centavos inteiros e não representa depreciação ou valor contábil atualizado.
+
+- Branch original: `main`, versão 1.0.0, commit `703a45a80d632475d805ac57f0ac02172e8cdf86`.
+- Branch desta extensão: `fase3-vce`, versão 1.1.0.
+- Backend: Node.js, API REST nativa e SQLite (`node:sqlite`).
+- Frontend: React e Vite; módulo VCE integrado ao menu original.
+- Módulos VCE: `vce/schema.js`, `integridade.js`, `controlador.js`, `rotas.js`, `demo.js`, `teste-demo.js` e `teste-http.js`.
+- Interface: `frontend/src/pages/VCE.jsx`, `VCEOperacoes.jsx` e `VCE.css`.
+
+### Executar a Fase 3 localmente (Windows PowerShell)
+
+Os comandos abaixo valem para esta branch e substituem os endereços locais da documentação histórica da Fase 2. Utilize Node.js compatível com `node:sqlite` e as dependências do Vite; a bancada foi homologada com Node.js 26.15.0.
+
+```powershell
+git clone --branch fase3-vce https://github.com/IOVASCON/projeto-integrador-fullstack.git
+cd projeto-integrador-fullstack
+$env:VCE_DEMO = "0"
+$env:DB_PATH = Join-Path (Get-Location).Path "estoque.sqlite"
+$env:HOST = "127.0.0.1"
+$env:PORT = "3002"
+npm.cmd start
+```
+
+Em um segundo terminal, na raiz do mesmo projeto:
+
+```powershell
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run dev
+```
+
+Abra `http://localhost:5174/` e selecione VCE - Ferramentas. O proxy encaminha `/api` para `http://127.0.0.1:3002`. No modo normal o banco inicia vazio quando não existe arquivo anterior; cadastre apenas dados fictícios. O arquivo SQLite local não é distribuído pelo Git.
+
+### Modo demonstrativo descartável
+
+Para testar com registros predefinidos, inicie outro processo em vez do backend normal (pare o backend local da porta 3002 antes de reutilizá-la):
+
+```powershell
+$env:VCE_DEMO = "1"
+$env:DB_PATH = ":memory:"
+$env:HOST = "127.0.0.1"
+$env:PORT = "3002"
+npm.cmd start
+```
+
+A inicialização em memória recria dois bens, três locais, três responsáveis e seis movimentações, com valor de aquisição total de R$ 2.350,00. As alterações deste modo são descartadas ao encerrar ou reiniciar o processo. O modo demo recusa configuração de banco em disco. Não utilize dados pessoais ou empresariais reais.
+
+### Novos endpoints REST
+
+| Método | Rota | Finalidade |
+|---|---|---|
+| POST | `/api/vce/locais` | Cadastrar local ou obra |
+| GET | `/api/vce/locais` | Listar locais |
+| POST | `/api/vce/responsaveis` | Cadastrar responsável |
+| GET | `/api/vce/responsaveis` | Listar responsáveis |
+| POST | `/api/ferramentas` | Cadastrar patrimônio e entrada inicial |
+| GET | `/api/ferramentas` | Listar ferramentas e custódia |
+| GET | `/api/ferramentas/:id` | Consultar ficha patrimonial |
+| POST | `/api/ferramentas/:id/movimentacoes` | Transferir ou devolver |
+| GET | `/api/ferramentas/:id/localizacao` | Consultar custódia atual |
+| GET | `/api/ferramentas/:id/movimentacoes` | Consultar histórico |
+
+### Duas chamadas principais da atividade prática
+
+**1. Consulta de localização:** `GET http://127.0.0.1:3002/api/ferramentas/1/localizacao` (sem Body). Esperado: HTTP 200 e os campos `localizacao`, `responsavel` e `movimentacao_id`.
+
+**2. Registro de movimentação:** `POST http://127.0.0.1:3002/api/ferramentas/1/movimentacoes`, com `Content-Type: application/json`.
+
+Exemplo para uma instância demo recém-inicializada, com a ferramenta 1 no almoxarifado e última movimentação 3:
+
+```json
+{
+  "tipo": "TRANSFERENCIA",
+  "movimentacao_anterior_id": 3,
+  "local_destino_id": 2,
+  "responsavel_destino_id": 2,
+  "observacao": "Transferencia academica demonstrativa"
+}
+```
+
+Esperado: HTTP 201, localização Obra Demonstrativa A. Antes de repetir, consulte o estado atual via GET e use o `movimentacao_id` retornado; confirme também os IDs de destino nas listas de locais e responsáveis. Uma operação desatualizada retorna HTTP 409. Para devolver ao almoxarifado, use `DEVOLUCAO`, IDs de destino 1 e 1, e o identificador atualizado. A URL pública da Fase 3 será registrada após implantação e homologação na nuvem.
+
+### Testes e limitações
+
+```powershell
+npm.cmd test
+npm.cmd --prefix frontend run build
+npm.cmd --prefix frontend run lint
+```
+
+A suíte HTTP usa um processo temporário com SQLite em memória e modo demo desativado. A suíte demo verifica o modo normal, a proteção contra banco em disco e a recriação dos registros. Antes desta consolidação foram aprovados 30 testes HTTP, 18 verificações de pesquisa e seleção, nove operações manuais via Insomnia e o ciclo de cadastro, transferência e devolução pela interface React. Existe um aviso não impeditivo conhecido no componente original `Produtos.jsx`.
+
+A aplicação é um protótipo acadêmico sem autenticação ou autorização por usuário. O modo demonstrativo público não oferece persistência nem isolamento entre visitantes. Não se destina à produção empresarial; autenticação, permissões, infraestrutura persistente, backups e revisão de segurança seriam necessários. Os dados locais e os da demonstração não são compartilhados.
+
+---
+
+## Documentação histórica da Fase 2 (versão 1.0.0)
+
+O conteúdo a seguir foi preservado como registro da entrega anterior. Seus comandos, versão e URLs correspondem à Fase 2, não ao ambiente VCE desta branch.
+
 # Projeto Integrador - Full Stack
 
 ## Sistema de Controle de Estoque

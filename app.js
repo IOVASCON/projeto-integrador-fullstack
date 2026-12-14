@@ -1,4 +1,4 @@
-﻿const http = require('node:http');
+const http = require('node:http');
 
 const produtos = require('./controllers/produtos');
 const fornecedores = require('./controllers/fornecedores');
@@ -68,6 +68,10 @@ async function lerJSON(req) {
     return dados;
 }
 
+const atenderVCE = require('./vce/rotas')(require('./database'), {
+    responder, lerJSON, validarId, erro
+});
+
 const server = http.createServer(async (req, res) => {
     try {
         const metodo = req.method;
@@ -86,7 +90,7 @@ const server = http.createServer(async (req, res) => {
             return responder(res, 200, {
                 sistema: 'Projeto Integrador Full Stack',
                 status: 'online',
-                versao: '1.0.0',
+                versao: require('./package.json').version,
                 banco: 'SQLite',
                 mensagem: 'API REST em funcionamento!'
             });
@@ -243,6 +247,8 @@ const server = http.createServer(async (req, res) => {
             res.setHeader('Allow', 'GET');
             erro(405, 'Metodo nao permitido.');
         }
+
+        if (await atenderVCE(req, res, rota, metodo)) return;
 
         erro(404, 'Rota nao encontrada.');
 
