@@ -1,0 +1,119 @@
+﻿.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cabecalho {
+  background: #183047;
+  color: white;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.cabecalho h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  letter-spacing: 1px;
+}
+
+.cabecalho p {
+  margin: 0;
+  color: #cbd5e1;
+}
+
+.conteudo {
+  width: min(1200px, 94%);
+  margin: 30px auto;
+  flex: 1;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 25px 15px;
+  background: white;
+  color: #183047;
+  border: 2px solid #dbe3ec;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.menu-item:hover {
+  background: #eff6ff;
+  border-color: #397ac2;
+}
+
+.menu-item.ativo {
+  background: #e8f1fc;
+  border-color: #397ac2;
+}
+
+.menu-item strong {
+  font-size: 20px;
+}
+
+.menu-item small {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.simbolo {
+  font-size: 36px;
+}
+
+.painel {
+  background: white;
+  padding: 28px;
+  border: 1px solid #dbe3ec;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.painel h2 {
+  margin-top: 0;
+  color: #183047;
+}
+
+.placeholder {
+  margin-top: 25px;
+  padding: 45px 20px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  text-align: center;
+  color: #64748b;
+}
+
+.rodape {
+  text-align: center;
+  padding: 20px;
+  background: #183047;
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+  .menu {
+    grid-template-columns: 1fr;
+  }
+
+  .cabecalho h1 {
+    font-size: 20px;
+  }
+
+  .painel {
+    padding: 16px;
+  }
+}

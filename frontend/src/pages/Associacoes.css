@@ -1,0 +1,120 @@
+﻿.associacao-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.associacao-resumo {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.associacao-resumo > div {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.associacao-resumo strong {
+  display: block;
+  font-size: 25px;
+  color: #245d83;
+  margin-top: 8px;
+}
+
+.associacao-form,
+.associacao-consulta {
+  background: #f8fafc;
+  border: 1px solid #dbe3ec;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.modulo-associacoes label {
+  display: block;
+  font-weight: bold;
+  font-size: 13px;
+  margin: 12px 0 6px;
+}
+
+.modulo-associacoes select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: white;
+  color: #243447;
+  font-size: 14px;
+}
+
+.associacao-detalhes {
+  background: white;
+  border: 1px solid #dbe3ec;
+  border-left: 4px solid #245d83;
+  border-radius: 5px;
+  padding: 18px;
+  margin: 15px 0;
+  font-size: 13px;
+}
+
+.associacao-detalhes h4 {
+  margin-top: 0;
+  color: #183047;
+}
+
+.associacao-detalhes p {
+  margin: 9px 0;
+}
+
+.associacao-salvar {
+  background: #245d83;
+  color: white;
+  border: 1px solid #245d83;
+  border-radius: 5px;
+  padding: 12px 18px;
+  margin-top: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.associacao-sucesso,
+.associacao-erro {
+  padding: 14px;
+  margin-bottom: 15px;
+  border: 1px solid;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.associacao-sucesso {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.associacao-erro {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+.modulo-associacoes button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.associacao-consulta h3 {
+  color: #183047;
+  margin-top: 0;
+}
+
+.modulo-associacoes .tabela-dados {
+  min-width: 450px;
+}

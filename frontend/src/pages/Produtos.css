@@ -1,0 +1,164 @@
+﻿.modulo-produtos {
+  text-align: left;
+  margin-top: 28px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: 22px;
+  margin: 0;
+  border: 1px solid #dbe3ec;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #bfcbd8;
+  border-radius: 5px;
+  background: white;
+  color: #243447;
+  font: inherit;
+  font-weight: normal;
+}
+
+.form-grid input:focus,
+.form-grid select:focus,
+.form-grid textarea:focus {
+  outline: 2px solid #397ac2;
+  outline-offset: 1px;
+}
+
+.campo-largo {
+  grid-column: 1 / -1;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.btn:hover {
+  filter: brightness(0.92);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.primario {
+  background: #245c88;
+  color: white;
+}
+
+.secundario {
+  background: white;
+  border-color: #cbd5e1;
+  color: #243447;
+}
+
+.editar {
+  background: #e0edfc;
+  color: #245c88;
+}
+
+.excluir {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.aviso-sucesso,
+.aviso-erro {
+  margin-bottom: 18px;
+  padding: 14px;
+  border-radius: 6px;
+}
+
+.aviso-sucesso {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.aviso-erro {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.titulo-lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 35px;
+  margin-bottom: 12px;
+}
+
+.tabela-scroll {
+  overflow-x: auto;
+}
+
+.tabela-dados {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tabela-dados th {
+  background: #183047;
+  color: white;
+  padding: 12px;
+  text-align: left;
+}
+
+.tabela-dados td {
+  padding: 12px;
+  border-bottom: 1px solid #dbe3ec;
+}
+
+.tabela-dados tbody tr:hover {
+  background: #f1f5f9;
+}
+
+.imagem-produto {
+  display: block;
+  max-width: 180px;
+  max-height: 140px;
+  object-fit: contain;
+  margin-bottom: 10px;
+  border-radius: 5px;
+}
+
+@media (max-width: 700px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+}
